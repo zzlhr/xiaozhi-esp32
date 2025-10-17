@@ -25,33 +25,33 @@ private:
     Button volume_up_button_;
     Button volume_down_button_;
     ZHENGCHEN_LcdDisplay* display_;
-    PowerSaveTimer* power_save_timer_;
-    PowerManager* power_manager_;
+    // PowerSaveTimer* power_save_timer_;
+    // PowerManager* power_manager_;
     esp_lcd_panel_io_handle_t panel_io_ = nullptr;
     esp_lcd_panel_handle_t panel_ = nullptr;
 
     void InitializePowerManager() {
-        power_manager_ = new PowerManager(GPIO_NUM_9);
-        power_manager_->OnTemperatureChanged([this](float chip_temp) {
-            display_->UpdateHighTempWarning(chip_temp);
-        });
+        // power_manager_ = new PowerManager(GPIO_NUM_9);
+        // power_manager_->OnTemperatureChanged([this](float chip_temp) {
+        //     display_->UpdateHighTempWarning(chip_temp);
+        // });
 
-        power_manager_->OnChargingStatusChanged([this](bool is_charging) {
-            if (is_charging) {
-                power_save_timer_->SetEnabled(false);
-                ESP_LOGI("PowerManager", "Charging started");
-            } else {
-                power_save_timer_->SetEnabled(true);
-                ESP_LOGI("PowerManager", "Charging stopped");
-            }
-        });
+        // power_manager_->OnChargingStatusChanged([this](bool is_charging) {
+        //     if (is_charging) {
+        //         power_save_timer_->SetEnabled(false);
+        //         ESP_LOGI("PowerManager", "Charging started");
+        //     } else {
+        //         power_save_timer_->SetEnabled(true);
+        //         ESP_LOGI("PowerManager", "Charging stopped");
+        //     }
+        // });
     
     }
 
     void InitializePowerSaveTimer() {
-        rtc_gpio_init(GPIO_NUM_2);
-        rtc_gpio_set_direction(GPIO_NUM_2, RTC_GPIO_MODE_OUTPUT_ONLY);
-        rtc_gpio_set_level(GPIO_NUM_2, 1);
+        // rtc_gpio_init(GPIO_NUM_2);
+        // rtc_gpio_set_direction(GPIO_NUM_2, RTC_GPIO_MODE_OUTPUT_ONLY);
+        // rtc_gpio_set_level(GPIO_NUM_2, 1);
 
         power_save_timer_ = new PowerSaveTimer(-1, 60, 300);
         power_save_timer_->OnEnterSleepMode([this]() {

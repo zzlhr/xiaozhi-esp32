@@ -5,7 +5,7 @@
 cmake_minimum_required(VERSION 3.16)
 
 set(PROJECT_VER "2.0.3")
-
+set(ENV{IDF_PATH} "D:/Espressif/frameworks/esp-idf-v5.5.1")
 # Add this line to disable the specific warning
 add_compile_options(-Wno-missing-field-initializers)
 
